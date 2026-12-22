@@ -10,13 +10,13 @@
     "bench": "BENCHMARK_REPORT=true vp test"
   },
   "dependencies": {
-    "@electric-sql/pglite": "0.5.16",
-    "@stacks/codec": "2.2.0",
+    "@electric-sql/pglite": "0.5.17",
+    "@stacks/codec": "2.3.0",
     "drizzle-orm": "1.0.0-rc.5",
     "stacksindex": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.12",
     "@vitest/coverage-v8": "catalog:",
     "effect": "4.1.4",
     "typescript": "7.0.2",
