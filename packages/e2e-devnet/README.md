@@ -5,7 +5,7 @@ End-to-end tests that run stacksindex against a local [Clarinet](https://github.
 ## Prerequisites
 
 - Docker, running.
-- Clarinet `4.0.0` on `PATH` ([releases](https://github.com/stx-labs/clarinet/releases/tag/v4.0.0)). The suite checks the version before starting a devnet.
+- Clarinet `4.3.0` on `PATH` ([releases](https://github.com/stx-labs/clarinet/releases/tag/v4.3.0)). The suite checks the version before starting a devnet.
 
 ## Run
 

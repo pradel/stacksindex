@@ -7,7 +7,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { DEVNET_API_URL, LOCAL_DEVNET_API_URL, readChainTip, waitUntil } from "./chain.ts";
 import { readSeedHistory } from "./seed.ts";
 
-const CLARINET_VERSION = "4.0.0";
+const CLARINET_VERSION = "4.3.0";
 
 const PROJECT_DIR = path.resolve(import.meta.dirname, "../clarinet");
 
