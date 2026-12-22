@@ -1,6 +1,6 @@
-import { execFileSync, spawn } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import console from "node:console";
-import { closeSync, mkdirSync, openSync, readFileSync } from "node:fs";
+import { closeSync, mkdirSync, openSync, readFileSync, rmSync, writeSync } from "node:fs";
 import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 
@@ -13,10 +13,17 @@ const PROJECT_DIR = path.resolve(import.meta.dirname, "../clarinet");
 
 const LOG_FILE = path.join(PROJECT_DIR, ".cache", "devnet.log");
 
-/** Cold starts pull every Docker image before booting the chain. */
-const STARTUP_TIMEOUT_MS = 15 * 60_000;
+const CONTAINER_LOGS_DIR = path.join(PROJECT_DIR, ".cache", "containers");
+
+/** Clarinet names its containers `<service>.<project name>.devnet`. */
+const CONTAINER_FILTER = "name=.stacksindex-e2e-devnet.devnet";
+
+/** CI pulls every Docker image and boots the chain in under two minutes. */
+const STARTUP_TIMEOUT_MS = 5 * 60_000;
 
 const SHUTDOWN_TIMEOUT_MS = 60_000;
+
+const DOCKER_TIMEOUT_MS = 30_000;
 
 const INSTALL_HINT = `Install clarinet ${CLARINET_VERSION}: https://github.com/stx-labs/clarinet/releases/tag/v${CLARINET_VERSION}`;
 
@@ -37,20 +44,53 @@ async function waitForSeed(timeoutMs: number): Promise<void> {
 }
 
 /**
- * Clarinet names its containers `<service>.<project name>.devnet`. Checking
- * them catches a devnet that is still booting and does not serve the API yet;
- * starting a second one would clash on container names and tear the first down.
+ * Checking the containers catches a devnet that is still booting and does not
+ * serve the API yet; starting a second one would clash on container names and
+ * tear the first down.
  */
 function devnetContainersRunning(): boolean {
   try {
     return (
-      execFileSync("docker", ["ps", "--quiet", "--filter", "name=.stacksindex-e2e-devnet.devnet"], {
+      execFileSync("docker", ["ps", "--quiet", "--filter", CONTAINER_FILTER], {
         encoding: "utf8",
       }).trim() !== ""
     );
   } catch {
     // Without Docker, starting the devnet below reports the actual problem.
     return false;
+  }
+}
+
+/** Saves each container's status and output, exited containers included. */
+function saveContainerLogs(): void {
+  try {
+    const containers = execFileSync(
+      "docker",
+      ["ps", "--all", "--filter", CONTAINER_FILTER, "--format", "{{.Names}}\t{{.Status}}"],
+      { encoding: "utf8", timeout: DOCKER_TIMEOUT_MS },
+    );
+
+    rmSync(CONTAINER_LOGS_DIR, { recursive: true, force: true });
+    mkdirSync(CONTAINER_LOGS_DIR, { recursive: true });
+
+    for (const line of containers.split("\n").filter(Boolean)) {
+      const [name = "", status = ""] = line.split("\t");
+      const logFd = openSync(path.join(CONTAINER_LOGS_DIR, `${name}.log`), "w");
+
+      try {
+        writeSync(logFd, `${name}: ${status}\n`);
+        // Unlike `execFileSync`, does not throw, so one stuck container keeps the others' logs.
+        spawnSync("docker", ["logs", "--timestamps", name], {
+          stdio: ["ignore", logFd, logFd],
+          timeout: DOCKER_TIMEOUT_MS,
+        });
+      } finally {
+        closeSync(logFd);
+      }
+    }
+  } catch (error) {
+    // Missing logs must not hide the failure they would explain.
+    console.warn("[devnet] could not save the container logs", error);
   }
 }
 
@@ -101,6 +141,9 @@ export default async function setup(): Promise<(() => Promise<void>) | undefined
   console.info(`[devnet] starting clarinet devnet, logs in ${LOG_FILE}`);
 
   const stop = async (): Promise<void> => {
+    // Clarinet removes the containers, and their logs, when it stops.
+    saveContainerLogs();
+
     if (devnet.exitCode !== null) {
       return;
     }
