@@ -109,6 +109,7 @@ describe("contract definition changes", () => {
     ]);
 
     const error = failureOf(exit);
+
     expect(error).toBeInstanceOf(ConfigurationError);
     expect(error).toHaveProperty(
       "message",
@@ -152,6 +153,7 @@ describe("contract definition changes", () => {
     const exit = await run(testDb, [{ name: "token", contractId: TOKEN_ID, startBlock: 101 }]);
 
     const error = failureOf(exit);
+
     expect(error).toBeInstanceOf(ConfigurationError);
     expect(error).toHaveProperty(
       "message",
@@ -174,6 +176,7 @@ describe("contract definition changes", () => {
 
   test("checks later changes against the contracts of a database indexed before they were recorded", async () => {
     expect(Exit.isSuccess(await run(testDb, [{ name: "token", contractId: TOKEN_ID }]))).toBe(true);
+
     // As left by a version that did not record contracts.
     await testDb.db.delete(metaTable);
 

@@ -142,6 +142,7 @@ describe("effect indexer", () => {
     );
 
     expect(result.greetings).toStrictEqual([]);
+
     const failure = Option.getOrUndefined(result.failure);
 
     expect(failure).toBeInstanceOf(HandlerExecutionError);

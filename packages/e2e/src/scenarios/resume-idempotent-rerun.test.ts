@@ -54,7 +54,9 @@ describe("e2E: Resume with idempotent re-run scenario", () => {
 
     // First run backfills 7 events across blocks 47784 and 47786.
     const first = await runScenario({ database, contracts });
+
     expect(first.events).toHaveLength(7);
+
     first.tracer.assertChronologicalOrder();
 
     await expectProgress(database.db, SATOSHIBLES_CONTRACT, {
@@ -68,6 +70,7 @@ describe("e2E: Resume with idempotent re-run scenario", () => {
     // Contract is already complete, the checkpoint already covers endBlock,
     // So no handler is invoked.
     const second = await runScenario({ database, contracts });
+
     expect(second.events).toHaveLength(0);
 
     // Sync state is untouched by the no-op run.

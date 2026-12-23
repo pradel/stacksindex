@@ -55,11 +55,13 @@ describe("benchmark module", () => {
 
     test("normalizes block by height or hash endpoint", () => {
       const url = "https://api.hiro.so/extended/v2/blocks/47784";
+
       expect(normalizeRoute("GET", url)).toBe("GET /extended/v2/blocks/:height_or_hash");
     });
 
     test("normalizes block transactions endpoint", () => {
       const url = "https://api.hiro.so/extended/v3/blocks/47784/transactions";
+
       expect(normalizeRoute("GET", url)).toBe(
         "GET /extended/v3/blocks/:height_or_hash/transactions",
       );
@@ -117,6 +119,7 @@ describe("benchmark module", () => {
       );
 
       const summary = tracker.getSummary();
+
       expect(summary.totalCalls).toBe(3);
       expect(summary.endpoints).toStrictEqual({
         "GET /extended/v3/principals/:principal/transactions": 2,
@@ -133,9 +136,11 @@ describe("benchmark module", () => {
     test("resets call counts", () => {
       const tracker = createBenchmarkTracker();
       tracker.recordCall("GET", "/extended");
+
       expect(tracker.getSummary().totalCalls).toBe(1);
 
       tracker.reset();
+
       expect(tracker.getSummary()).toStrictEqual({
         totalCalls: 0,
         endpoints: {},
@@ -164,14 +169,19 @@ describe("benchmark module", () => {
 
       // Verify isolated files are written to the unique run directory
       const runDir = getBenchmarkRunDirectory();
+
       expect(fs.existsSync(runDir)).toBe(true);
+
       const workerFiles = fs.readdirSync(runDir);
+
       expect(workerFiles.length).toBeGreaterThanOrEqual(2);
 
       const loaded = loadAllScenarioBenchmarks();
+
       expect(loaded.size).toBe(2);
 
       const table = formatBenchmarkTable(loaded);
+
       expect(table).toContain("E2E API Call-Count Benchmark Summary");
       expect(table).toContain("scenario-a");
       expect(table).toContain("scenario-b");
@@ -189,6 +199,7 @@ describe("benchmark module", () => {
       expect(table).not.toContain("└");
 
       clearAllScenarioBenchmarks();
+
       expect(loadAllScenarioBenchmarks().size).toBe(0);
       expect(fs.existsSync(runDir)).toBe(false);
     });

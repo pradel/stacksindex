@@ -76,6 +76,7 @@ const runMigrations = (
   config: MigrationConfig,
 ): Effect.Effect<void, MigrationError> =>
   // SAFETY: Both IndexerDb variants expose the same migrator session surface.
+  // oxlint-disable-next-line typescript/no-unsafe-class-instance-assignment -- See SAFETY.
   migratePglite(db as PgliteEffectPgDatabase, config).pipe(
     Effect.asVoid,
     Effect.mapError((cause) => new MigrationError({ cause })),
@@ -158,6 +159,7 @@ export class IndexerDatabase extends Context.Service<IndexerDatabase, IndexerDb>
       const indexerDb = yield* IndexerDatabase;
 
       // SAFETY: Both IndexerDb variants expose the same transaction surface, and its handle satisfies IndexerDb.
+      // oxlint-disable-next-line typescript/no-unsafe-class-instance-assignment -- See SAFETY.
       const db = indexerDb as PgliteEffectPgDatabase;
 
       return yield* db

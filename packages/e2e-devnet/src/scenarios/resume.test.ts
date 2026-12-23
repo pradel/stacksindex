@@ -124,7 +124,9 @@ describe("resuming on the same database", () => {
           migrations,
           handler: async (event, { db }) => {
             await countEvent(db);
+
             expect(event.txId).toBe(second.txId);
+
             throw crash;
           },
         });

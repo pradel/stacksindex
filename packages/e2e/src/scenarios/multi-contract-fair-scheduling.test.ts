@@ -76,6 +76,7 @@ describe("e2E: Multi-contract fair scheduling scenario", () => {
     // Verify per-contract routing with no cross-contamination.
     const satoshiblesEvents = tracer.getEventsForContract(SATOSHIBLES_CONTRACT);
     const bridgeEvents = tracer.getEventsForContract(BRIDGE_CONTRACT);
+
     expect(satoshiblesEvents).toHaveLength(7);
     expect(bridgeEvents).toHaveLength(18);
 
@@ -91,6 +92,7 @@ describe("e2E: Multi-contract fair scheduling scenario", () => {
     const bridge47784 = bridgeEvents.filter((event) => event.blockHeight === 47784);
     const bridge47785 = bridgeEvents.filter((event) => event.blockHeight === 47785);
     const bridge47786 = bridgeEvents.filter((event) => event.blockHeight === 47786);
+
     expect(bridge47784).toHaveLength(10);
     expect(bridge47785).toHaveLength(6);
     expect(bridge47786).toHaveLength(2);

@@ -125,6 +125,7 @@ const makeTip = (row: HeadRow) => {
   const client = makeClient((options) =>
     Effect.sync(() => {
       expect(options).toStrictEqual({ limit: 1 });
+
       tip.polls += 1;
 
       return blocksPage(tip.row);
@@ -401,7 +402,9 @@ describe("blockHeads websocket", () => {
         const first = yield* Queue.take(sockets);
 
         expect(first.url).toBe(WEB_SOCKET_URL);
+
         first.open();
+
         expect(JSON.parse(yield* Queue.take(first.sent))).toStrictEqual(SUBSCRIBE_REQUEST);
         // The connection polls once to recover heads missed while disconnected.
         expect(yield* Queue.take(emitted)).toStrictEqual(lightBlock(10, "0xa"));
@@ -424,12 +427,15 @@ describe("blockHeads websocket", () => {
         });
 
         yield* TestClock.adjust(249);
+
         expect(yield* Queue.size(sockets)).toBe(0);
+
         yield* TestClock.adjust(1);
 
         const second = yield* Queue.take(sockets);
 
         second.open();
+
         expect(JSON.parse(yield* Queue.take(second.sent))).toStrictEqual(SUBSCRIBE_REQUEST);
         expect(yield* Queue.take(emitted)).toStrictEqual(lightBlock(12, "0xc"));
       }),
@@ -460,6 +466,7 @@ describe("blockHeads websocket", () => {
           retryCount: 1,
           retryDelayMs: 250,
         });
+
         yield* TestClock.adjust(250);
 
         const malformed = yield* Queue.take(sockets);
@@ -471,6 +478,7 @@ describe("blockHeads websocket", () => {
         expect(
           (yield* awaitLog("Block subscription failed; reconnecting")).annotations,
         ).toMatchObject({ retryCount: 2, retryDelayMs: 500 });
+
         yield* TestClock.adjust(500);
 
         const healthy = yield* Queue.take(sockets);

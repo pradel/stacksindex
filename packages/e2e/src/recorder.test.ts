@@ -78,10 +78,13 @@ describe("scenario recorder", () => {
     await vi.runAllTimersAsync();
 
     const error = await request;
+
     expect(error.message).toContain("Rate limited after 5 attempts");
     expect(fetchMock).toHaveBeenCalledTimes(5);
     expect(recorder.size()).toBe(0);
+
     await recorder.save();
+
     expect(JSON.parse(fs.readFileSync(fixturePath, "utf8"))).toStrictEqual({});
   });
 
@@ -107,6 +110,7 @@ describe("scenario recorder", () => {
     await vi.runAllTimersAsync();
 
     const response = await request;
+
     expect(response.statusCode).toBe(200);
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(recorder.size()).toBe(1);
@@ -183,6 +187,7 @@ describe("scenario recorder", () => {
     expect(fetchMock).not.toHaveBeenCalled();
 
     await recorder.save();
+
     expect(JSON.parse(fs.readFileSync(fixturePath, "utf8"))).toStrictEqual({});
   });
 
@@ -199,7 +204,9 @@ describe("scenario recorder", () => {
       /Missing fixture/u,
     );
     expect(fetchMock).not.toHaveBeenCalled();
+
     await recorder.save();
+
     expect(fs.existsSync(fixturePath)).toBe(false);
   });
 

@@ -207,12 +207,14 @@ describe("codec", () => {
     test("decodes Clarity uint hex string", () => {
       // 0x01 + 16-byte uint (value 8)
       const hex = "0x0100000000000000000000000000000008";
+
       expect(decodeHex(hex)).toBe(8n);
     });
 
     test("decodes Clarity ok uint hex string", () => {
       // (ok u8) -> 0x07 (ok) + encodeUint(8n)
       const hex = `0x07${encodeUint(8n).slice(2)}`;
+
       expect(decodeHex(hex)).toStrictEqual({ ok: 8n });
     });
   });

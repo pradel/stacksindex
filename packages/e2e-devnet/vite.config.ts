@@ -20,6 +20,13 @@ export default defineConfig({
       },
     ],
   },
+  run: {
+    tasks: {
+      // Uncached: it tests a live devnet, and cached tasks do not receive
+      // `DOCKER_*` or `STACKS_DEVNET_API_URL`.
+      "test:devnet": { command: "vp test", cache: false },
+    },
+  },
   test: {
     // Every file shares one devnet chain and the same sender accounts.
     fileParallelism: false,

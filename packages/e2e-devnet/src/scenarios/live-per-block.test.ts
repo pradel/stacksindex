@@ -117,6 +117,7 @@ describe("live sync over the per-block path", () => {
 
     await delivered(last.txId);
     await indexer.close();
+
     await expect(live).resolves.toBeUndefined();
 
     expect(aborted.status).toBe("abort_by_response");
@@ -158,6 +159,7 @@ describe("live sync over the per-block path", () => {
       ),
     ).toStrictEqual(new Set([warmUp.txId, ledger.txId, last.txId]));
     expect(trace.getEvents().map((event) => event.txId)).not.toContain(aborted.txId);
+
     trace.assertChronologicalOrder();
   });
 });
