@@ -15,7 +15,7 @@ vp run test:devnet
 
 The suite is opt-in: `vp run test` does not run it.
 
-- If no API answers on `http://localhost:3999`, the global setup starts `clarinet devnet start --no-dashboard --use-on-disk-deployment-plan`, waits for the seed history, and stops the devnet when the run ends. Clarinet logs go to `clarinet/.cache/devnet.log`, and each container's logs to `clarinet/.cache/containers/`.
+- If no API answers on `http://localhost:3999`, the global setup starts `clarinet devnet start --no-dashboard --use-on-disk-deployment-plan`, waits for the seed history, and stops the devnet when the run ends. Clarinet logs go to `clarinet/.cache/devnet.log`, and each container's logs to `clarinet/.cache/containers/`. If Clarinet fails to import its chain snapshot, the setup restarts the devnet once.
 - If a devnet is already running, the suite reuses it and leaves it running. Start one in `clarinet/` with `clarinet devnet start --use-on-disk-deployment-plan` to iterate faster.
 - `STACKS_DEVNET_API_URL` points the suite at another API URL.
 
