@@ -1,59 +1,162 @@
 {
-  "version": "8",
+  "type": "base",
+  "version": "10",
   "dialect": "postgres",
   "id": "bf8ada57-217e-4ea7-8bbb-6b36be8cf51e",
   "prevIds": ["00000000-0000-0000-0000-000000000000"],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "stacksindex", "blocks"],
+      "writes": [
+        "s|tbl|stacksindex.blocks",
+        "n|tbl|stacksindex.blocks",
+        "e|tbl|stacksindex.blocks",
+        "n|rel|stacksindex.blocks",
+        "n|type|stacksindex.blocks",
+        "n|rel|stacksindex.blocks_pkey"
+      ],
+      "reads": ["n|sch|stacksindex"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "stacksindex", "checkpoints"],
+      "writes": [
+        "s|tbl|stacksindex.checkpoints",
+        "n|tbl|stacksindex.checkpoints",
+        "e|tbl|stacksindex.checkpoints",
+        "n|rel|stacksindex.checkpoints",
+        "n|type|stacksindex.checkpoints",
+        "n|rel|stacksindex.checkpoints_pkey"
+      ],
+      "reads": ["n|sch|stacksindex"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "stacksindex", "events"],
+      "writes": [
+        "s|tbl|stacksindex.events",
+        "n|tbl|stacksindex.events",
+        "e|tbl|stacksindex.events",
+        "n|rel|stacksindex.events",
+        "n|type|stacksindex.events",
+        "n|rel|stacksindex.events_pkey"
+      ],
+      "reads": ["n|sch|stacksindex"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "stacksindex", "sync_anchors"],
+      "writes": [
+        "s|tbl|stacksindex.sync_anchors",
+        "n|tbl|stacksindex.sync_anchors",
+        "e|tbl|stacksindex.sync_anchors",
+        "n|rel|stacksindex.sync_anchors",
+        "n|type|stacksindex.sync_anchors",
+        "n|rel|stacksindex.sync_anchors_pkey"
+      ],
+      "reads": ["n|sch|stacksindex"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "stacksindex", "sync_progress"],
+      "writes": [
+        "s|tbl|stacksindex.sync_progress",
+        "n|tbl|stacksindex.sync_progress",
+        "e|tbl|stacksindex.sync_progress",
+        "n|rel|stacksindex.sync_progress",
+        "n|type|stacksindex.sync_progress",
+        "n|rel|stacksindex.sync_progress_pkey"
+      ],
+      "reads": ["n|sch|stacksindex"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "stacksindex", "transactions"],
+      "writes": [
+        "s|tbl|stacksindex.transactions",
+        "n|tbl|stacksindex.transactions",
+        "e|tbl|stacksindex.transactions",
+        "n|rel|stacksindex.transactions",
+        "n|type|stacksindex.transactions",
+        "n|rel|stacksindex.transactions_pkey"
+      ],
+      "reads": ["n|sch|stacksindex"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "stacksindex", "blocks", "blocks_chain_id_hash_idx"],
+      "writes": [
+        "s|idx|stacksindex.blocks_chain_id_hash_idx",
+        "n|idx|stacksindex.blocks_chain_id_hash_idx",
+        "e|idx|stacksindex.blocks_chain_id_hash_idx",
+        "n|rel|stacksindex.blocks_chain_id_hash_idx"
+      ],
+      "reads": [
+        "n|tbl|stacksindex.blocks",
+        "n|sch|stacksindex",
+        "n|col|stacksindex.blocks.chainId",
+        "n|col|stacksindex.blocks.hash"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "stacksindex", "events", "events_chain_id_block_height_idx"],
+      "writes": [
+        "s|idx|stacksindex.events_chain_id_block_height_idx",
+        "n|idx|stacksindex.events_chain_id_block_height_idx",
+        "e|idx|stacksindex.events_chain_id_block_height_idx",
+        "n|rel|stacksindex.events_chain_id_block_height_idx"
+      ],
+      "reads": [
+        "n|tbl|stacksindex.events",
+        "n|sch|stacksindex",
+        "n|col|stacksindex.events.chainId",
+        "n|col|stacksindex.events.blockHeight"
+      ]
+    }
+  ],
   "ddl": [
     {
-      "isRlsEnabled": false,
+      "schema": "stacksindex",
       "name": "blocks",
-      "entityType": "tables",
-      "schema": "stacksindex"
+      "isRlsEnabled": false,
+      "entityType": "tables"
     },
     {
-      "isRlsEnabled": false,
+      "schema": "stacksindex",
       "name": "checkpoints",
-      "entityType": "tables",
-      "schema": "stacksindex"
+      "isRlsEnabled": false,
+      "entityType": "tables"
     },
     {
-      "isRlsEnabled": false,
+      "schema": "stacksindex",
       "name": "events",
-      "entityType": "tables",
-      "schema": "stacksindex"
+      "isRlsEnabled": false,
+      "entityType": "tables"
     },
     {
-      "isRlsEnabled": false,
+      "schema": "stacksindex",
       "name": "sync_anchors",
-      "entityType": "tables",
-      "schema": "stacksindex"
+      "isRlsEnabled": false,
+      "entityType": "tables"
     },
     {
-      "isRlsEnabled": false,
+      "schema": "stacksindex",
       "name": "sync_progress",
-      "entityType": "tables",
-      "schema": "stacksindex"
-    },
-    {
       "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "stacksindex",
       "name": "transactions",
-      "entityType": "tables",
-      "schema": "stacksindex"
+      "isRlsEnabled": false,
+      "entityType": "tables"
     },
     {
-      "type": "bigint",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "chainId",
-      "entityType": "columns",
       "schema": "stacksindex",
-      "table": "blocks"
-    },
-    {
+      "table": "blocks",
+      "name": "chainId",
       "type": "bigint",
       "typeSchema": null,
       "notNull": true,
@@ -61,25 +164,25 @@
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "stacksindex",
+      "table": "blocks",
       "name": "height",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "blocks"
-    },
-    {
-      "type": "varchar(66)",
+      "type": "bigint",
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "stacksindex",
+      "table": "blocks",
       "name": "hash",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "blocks"
-    },
-    {
       "type": "varchar(66)",
       "typeSchema": null,
       "notNull": true,
@@ -87,25 +190,25 @@
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "stacksindex",
+      "table": "blocks",
       "name": "indexBlockHash",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "blocks"
-    },
-    {
-      "type": "bigint",
+      "type": "varchar(66)",
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "stacksindex",
+      "table": "blocks",
       "name": "blockTime",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "blocks"
-    },
-    {
       "type": "bigint",
       "typeSchema": null,
       "notNull": true,
@@ -113,12 +216,12 @@
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "stacksindex",
+      "table": "blocks",
       "name": "tenureHeight",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "blocks"
-    },
-    {
       "type": "bigint",
       "typeSchema": null,
       "notNull": true,
@@ -126,12 +229,12 @@
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "stacksindex",
+      "table": "checkpoints",
       "name": "chainId",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "checkpoints"
-    },
-    {
       "type": "bigint",
       "typeSchema": null,
       "notNull": true,
@@ -139,12 +242,12 @@
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "stacksindex",
+      "table": "checkpoints",
       "name": "blockHeight",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "checkpoints"
-    },
-    {
       "type": "bigint",
       "typeSchema": null,
       "notNull": true,
@@ -152,25 +255,25 @@
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "stacksindex",
+      "table": "checkpoints",
       "name": "blockTime",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "checkpoints"
-    },
-    {
       "type": "bigint",
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
-      "default": "0",
+      "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "stacksindex",
+      "table": "checkpoints",
       "name": "finalizedBlockHeight",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "checkpoints"
-    },
-    {
       "type": "bigint",
       "typeSchema": null,
       "notNull": true,
@@ -178,12 +281,25 @@
       "default": "0",
       "generated": null,
       "identity": null,
-      "name": "finalizedBlockTime",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "checkpoints"
+      "entityType": "columns"
     },
     {
+      "schema": "stacksindex",
+      "table": "checkpoints",
+      "name": "finalizedBlockTime",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "stacksindex",
+      "table": "events",
+      "name": "chainId",
       "type": "bigint",
       "typeSchema": null,
       "notNull": true,
@@ -191,25 +307,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "chainId",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "events"
+      "entityType": "columns"
     },
     {
-      "type": "text",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
+      "schema": "stacksindex",
+      "table": "events",
       "name": "contract_id",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "events"
-    },
-    {
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -217,12 +320,25 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "tx_id",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "events"
+      "entityType": "columns"
     },
     {
+      "schema": "stacksindex",
+      "table": "events",
+      "name": "tx_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "stacksindex",
+      "table": "events",
+      "name": "event_index",
       "type": "integer",
       "typeSchema": null,
       "notNull": true,
@@ -230,25 +346,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "event_index",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "events"
+      "entityType": "columns"
     },
     {
-      "type": "text",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
+      "schema": "stacksindex",
+      "table": "events",
       "name": "event_type",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "events"
-    },
-    {
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -256,12 +359,12 @@
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "stacksindex",
+      "table": "events",
       "name": "topic",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "events"
-    },
-    {
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -269,12 +372,12 @@
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "stacksindex",
+      "table": "events",
       "name": "value_hex",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "events"
-    },
-    {
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -282,25 +385,25 @@
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "stacksindex",
+      "table": "events",
       "name": "value_repr",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "events"
-    },
-    {
-      "type": "bigint",
+      "type": "text",
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "stacksindex",
+      "table": "events",
       "name": "blockHeight",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "events"
-    },
-    {
       "type": "bigint",
       "typeSchema": null,
       "notNull": true,
@@ -308,12 +411,12 @@
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "stacksindex",
+      "table": "sync_anchors",
       "name": "chainId",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "sync_anchors"
-    },
-    {
       "type": "bigint",
       "typeSchema": null,
       "notNull": true,
@@ -321,12 +424,25 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "blockHeight",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "sync_anchors"
+      "entityType": "columns"
     },
     {
+      "schema": "stacksindex",
+      "table": "sync_anchors",
+      "name": "blockHeight",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "stacksindex",
+      "table": "sync_anchors",
+      "name": "blockHash",
       "type": "varchar(66)",
       "typeSchema": null,
       "notNull": true,
@@ -334,12 +450,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "blockHash",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "sync_anchors"
+      "entityType": "columns"
     },
     {
+      "schema": "stacksindex",
+      "table": "sync_progress",
+      "name": "chainId",
       "type": "bigint",
       "typeSchema": null,
       "notNull": true,
@@ -347,12 +463,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "chainId",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "sync_progress"
+      "entityType": "columns"
     },
     {
+      "schema": "stacksindex",
+      "table": "sync_progress",
+      "name": "contract_id",
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -360,12 +476,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "contract_id",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "sync_progress"
+      "entityType": "columns"
     },
     {
+      "schema": "stacksindex",
+      "table": "sync_progress",
+      "name": "cursor",
       "type": "text",
       "typeSchema": null,
       "notNull": false,
@@ -373,12 +489,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "cursor",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "sync_progress"
+      "entityType": "columns"
     },
     {
+      "schema": "stacksindex",
+      "table": "sync_progress",
+      "name": "syncedBlockHeight",
       "type": "bigint",
       "typeSchema": null,
       "notNull": true,
@@ -386,12 +502,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "syncedBlockHeight",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "sync_progress"
+      "entityType": "columns"
     },
     {
+      "schema": "stacksindex",
+      "table": "sync_progress",
+      "name": "is_complete",
       "type": "boolean",
       "typeSchema": null,
       "notNull": true,
@@ -399,38 +515,12 @@
       "default": "false",
       "generated": null,
       "identity": null,
-      "name": "is_complete",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "sync_progress"
+      "entityType": "columns"
     },
     {
-      "type": "bigint",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
+      "schema": "stacksindex",
+      "table": "transactions",
       "name": "chainId",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "transactions"
-    },
-    {
-      "type": "text",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "tx_id",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "transactions"
-    },
-    {
       "type": "bigint",
       "typeSchema": null,
       "notNull": true,
@@ -438,12 +528,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "blockHeight",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "transactions"
+      "entityType": "columns"
     },
     {
+      "schema": "stacksindex",
+      "table": "transactions",
+      "name": "tx_id",
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -451,12 +541,38 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "block_hash",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "transactions"
+      "entityType": "columns"
     },
     {
+      "schema": "stacksindex",
+      "table": "transactions",
+      "name": "blockHeight",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "stacksindex",
+      "table": "transactions",
+      "name": "block_hash",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "stacksindex",
+      "table": "transactions",
+      "name": "tx_index",
       "type": "integer",
       "typeSchema": null,
       "notNull": true,
@@ -464,25 +580,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "tx_index",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "transactions"
+      "entityType": "columns"
     },
     {
-      "type": "text",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
+      "schema": "stacksindex",
+      "table": "transactions",
       "name": "tx_type",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "transactions"
-    },
-    {
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -490,38 +593,12 @@
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "stacksindex",
+      "table": "transactions",
       "name": "sender_address",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "transactions"
-    },
-    {
-      "type": "bigint",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "fee_rate",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "transactions"
-    },
-    {
-      "type": "bigint",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "nonce",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "transactions"
-    },
-    {
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -529,12 +606,51 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "tx_status",
-      "entityType": "columns",
-      "schema": "stacksindex",
-      "table": "transactions"
+      "entityType": "columns"
     },
     {
+      "schema": "stacksindex",
+      "table": "transactions",
+      "name": "fee_rate",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "stacksindex",
+      "table": "transactions",
+      "name": "nonce",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "stacksindex",
+      "table": "transactions",
+      "name": "tx_status",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "stacksindex",
+      "table": "blocks",
+      "name": "blocks_chain_id_hash_idx",
       "nameExplicit": true,
       "columns": [
         {
@@ -556,13 +672,12 @@
       "where": null,
       "with": "",
       "method": "btree",
-      "concurrently": false,
-      "name": "blocks_chain_id_hash_idx",
-      "entityType": "indexes",
-      "schema": "stacksindex",
-      "table": "blocks"
+      "entityType": "indexes"
     },
     {
+      "schema": "stacksindex",
+      "table": "events",
+      "name": "events_chain_id_block_height_idx",
       "nameExplicit": true,
       "columns": [
         {
@@ -584,60 +699,55 @@
       "where": null,
       "with": "",
       "method": "btree",
-      "concurrently": false,
-      "name": "events_chain_id_block_height_idx",
-      "entityType": "indexes",
-      "schema": "stacksindex",
-      "table": "events"
+      "entityType": "indexes"
     },
     {
+      "schema": "stacksindex",
+      "table": "blocks",
+      "name": "blocks_pkey",
       "columns": ["chainId", "height"],
       "nameExplicit": true,
-      "name": "blocks_pkey",
-      "entityType": "pks",
-      "schema": "stacksindex",
-      "table": "blocks"
+      "entityType": "pks"
     },
     {
+      "schema": "stacksindex",
+      "table": "checkpoints",
+      "name": "checkpoints_pkey",
       "columns": ["chainId"],
       "nameExplicit": true,
-      "name": "checkpoints_pkey",
-      "entityType": "pks",
-      "schema": "stacksindex",
-      "table": "checkpoints"
+      "entityType": "pks"
     },
     {
+      "schema": "stacksindex",
+      "table": "events",
+      "name": "events_pkey",
       "columns": ["chainId", "tx_id", "event_index"],
       "nameExplicit": true,
-      "name": "events_pkey",
-      "entityType": "pks",
-      "schema": "stacksindex",
-      "table": "events"
+      "entityType": "pks"
     },
     {
+      "schema": "stacksindex",
+      "table": "sync_anchors",
+      "name": "sync_anchors_pkey",
       "columns": ["chainId"],
       "nameExplicit": true,
-      "name": "sync_anchors_pkey",
-      "entityType": "pks",
-      "schema": "stacksindex",
-      "table": "sync_anchors"
+      "entityType": "pks"
     },
     {
+      "schema": "stacksindex",
+      "table": "sync_progress",
+      "name": "sync_progress_pkey",
       "columns": ["chainId", "contract_id"],
       "nameExplicit": true,
-      "name": "sync_progress_pkey",
-      "entityType": "pks",
-      "schema": "stacksindex",
-      "table": "sync_progress"
+      "entityType": "pks"
     },
     {
+      "schema": "stacksindex",
+      "table": "transactions",
+      "name": "transactions_pkey",
       "columns": ["chainId", "tx_id"],
       "nameExplicit": true,
-      "name": "transactions_pkey",
-      "entityType": "pks",
-      "schema": "stacksindex",
-      "table": "transactions"
+      "entityType": "pks"
     }
-  ],
-  "renames": []
+  ]
 }

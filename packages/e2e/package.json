@@ -12,13 +12,13 @@
   "dependencies": {
     "@electric-sql/pglite": "0.5.17",
     "@stacks/codec": "2.3.0",
-    "drizzle-orm": "1.0.0-rc.5",
+    "drizzle-orm": "1.0.0-rc.6",
     "stacksindex": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "26.6.12",
     "@vitest/coverage-v8": "catalog:",
-    "effect": "4.1.4",
+    "effect": "4.2.1",
     "typescript": "7.1.2",
     "vite": "catalog:",
     "vite-plus": "catalog:",
