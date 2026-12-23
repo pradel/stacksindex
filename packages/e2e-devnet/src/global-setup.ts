@@ -5,7 +5,7 @@ import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 
 import { DEVNET_API_URL, LOCAL_DEVNET_API_URL, readChainTip, waitUntil } from "./chain.ts";
-import { readSeedHistory } from "./seed.ts";
+import { readSeedHistory, type SeedHistory } from "./seed.ts";
 
 const CLARINET_VERSION = "4.3.0";
 
@@ -35,11 +35,25 @@ function readClarinetVersion(): string {
   }
 }
 
-async function waitForSeed(timeoutMs: number): Promise<void> {
-  const seed = await waitUntil("the devnet seed deployment", readSeedHistory, timeoutMs);
-
+function logSeedReady(seed: SeedHistory): void {
   console.info(
     `[devnet] seed history ready: blocks ${seed.deployHeight}-${seed.endHeight} (${DEVNET_API_URL})`,
+  );
+}
+
+/**
+ * Clarinet imports its chain snapshot into the API about a second after the API
+ * starts. When the API is still running its own migrations, the import fails;
+ * Clarinet only logs a warning, and the API then rejects every new block.
+ * The warning is in the log of Clarinet's working directory, not in its output.
+ */
+function snapshotImportFailed(): boolean {
+  const workingDir = /working_dir: (?<dir>.+)\)$/mu.exec(readFileSync(LOG_FILE, "utf8"))?.groups
+    ?.dir;
+
+  return (
+    workingDir !== undefined &&
+    readFileSync(path.join(workingDir, "devnet.log"), "utf8").includes("Events import failed")
   );
 }
 
@@ -95,33 +109,10 @@ function saveContainerLogs(): void {
 }
 
 /**
- * Reuses a devnet that serves `DEVNET_API_URL` or is still booting; otherwise
- * starts one with Clarinet and stops it after the run.
+ * Starts a devnet with Clarinet and returns a function that stops it, or stops
+ * it and returns `undefined` when Clarinet could not import its snapshot.
  */
-export default async function setup(): Promise<(() => Promise<void>) | undefined> {
-  const reachable = await readChainTip().then(
-    () => true,
-    () => false,
-  );
-
-  // Only the local URL can be served by the devnet started below.
-  if (!reachable && DEVNET_API_URL !== LOCAL_DEVNET_API_URL) {
-    throw new Error(`STACKS_DEVNET_API_URL ${DEVNET_API_URL} is unreachable`);
-  }
-
-  if (reachable || devnetContainersRunning()) {
-    console.info(`[devnet] reusing the devnet at ${DEVNET_API_URL}`);
-    await waitForSeed(STARTUP_TIMEOUT_MS);
-
-    return undefined;
-  }
-
-  const version = readClarinetVersion();
-
-  if (version !== `clarinet ${CLARINET_VERSION}`) {
-    throw new Error(`Expected clarinet ${CLARINET_VERSION}, found "${version}". ${INSTALL_HINT}`);
-  }
-
+async function startDevnet(): Promise<(() => Promise<void>) | undefined> {
   mkdirSync(path.dirname(LOG_FILE), { recursive: true });
 
   const logFd = openSync(LOG_FILE, "w");
@@ -163,12 +154,24 @@ export default async function setup(): Promise<(() => Promise<void>) | undefined
   };
 
   try {
-    await Promise.race([
-      waitForSeed(STARTUP_TIMEOUT_MS),
+    const outcome = await Promise.race([
+      waitUntil(
+        "the devnet snapshot import and seed deployment",
+        async () => (snapshotImportFailed() ? "import-failed" : readSeedHistory()),
+        STARTUP_TIMEOUT_MS,
+      ),
       exited.then((code) => {
         throw new Error(`clarinet devnet exited with code ${code} before the seed was deployed`);
       }),
     ]);
+
+    if (outcome === "import-failed") {
+      await stop();
+
+      return undefined;
+    }
+
+    logSeedReady(outcome);
   } catch (error) {
     await stop();
     const logTail = readFileSync(LOG_FILE, "utf8").split("\n").slice(-40).join("\n");
@@ -177,4 +180,53 @@ export default async function setup(): Promise<(() => Promise<void>) | undefined
   }
 
   return stop;
+}
+
+/**
+ * Reuses a devnet that serves `DEVNET_API_URL` or is still booting; otherwise
+ * starts one with Clarinet and stops it after the run.
+ */
+export default async function setup(): Promise<(() => Promise<void>) | undefined> {
+  const reachable = await readChainTip().then(
+    () => true,
+    () => false,
+  );
+
+  // Only the local URL can be served by the devnet started below.
+  if (!reachable && DEVNET_API_URL !== LOCAL_DEVNET_API_URL) {
+    throw new Error(`STACKS_DEVNET_API_URL ${DEVNET_API_URL} is unreachable`);
+  }
+
+  if (reachable || devnetContainersRunning()) {
+    console.info(`[devnet] reusing the devnet at ${DEVNET_API_URL}`);
+    logSeedReady(
+      await waitUntil("the devnet seed deployment", readSeedHistory, STARTUP_TIMEOUT_MS),
+    );
+
+    return undefined;
+  }
+
+  const version = readClarinetVersion();
+
+  if (version !== `clarinet ${CLARINET_VERSION}`) {
+    throw new Error(`Expected clarinet ${CLARINET_VERSION}, found "${version}". ${INSTALL_HINT}`);
+  }
+
+  const stop = await startDevnet();
+
+  if (stop !== undefined) {
+    return stop;
+  }
+
+  console.warn("[devnet] clarinet failed to import its chain snapshot, restarting the devnet once");
+
+  const stopRestarted = await startDevnet();
+
+  if (stopRestarted === undefined) {
+    throw new Error(
+      `Clarinet failed to import its chain snapshot twice. See "Events import failed" in ${path.dirname(LOG_FILE)}/stacks-devnet-*/devnet.log`,
+    );
+  }
+
+  return stopRestarted;
 }
