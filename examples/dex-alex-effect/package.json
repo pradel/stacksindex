@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "drizzle-orm": "1.0.0-rc.5",
-    "effect": "4.1.4",
+    "effect": "4.2.1",
     "stacksindex": "workspace:*"
   },
   "devDependencies": {
