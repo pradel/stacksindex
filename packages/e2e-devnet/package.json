@@ -4,7 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test:devnet": "vp test",
     "check": "vp check"
   },
   "dependencies": {
@@ -15,7 +14,7 @@
   },
   "devDependencies": {
     "@types/node": "26.6.12",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   }

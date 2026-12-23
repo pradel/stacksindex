@@ -582,12 +582,14 @@ describe("historical runtime", () => {
 
     // Verify blocks stored
     const blocks = await testDb.db.select().from(blocksTable);
+
     expect(blocks).toHaveLength(2);
     expect(blocks.map((row) => Number(row.height))).toContain(100);
     expect(blocks.map((row) => Number(row.height))).toContain(200);
 
     // Verify transactions stored
     const transactions = await testDb.db.select().from(transactionsTable);
+
     expect(transactions).toHaveLength(2);
 
     // Verify sync progress
@@ -1082,6 +1084,7 @@ describe("historical runtime", () => {
 
     // Blocks and transactions should be stored
     const blocks = await testDb.db.select().from(blocksTable);
+
     expect(blocks).toHaveLength(1);
   });
 
@@ -1309,6 +1312,7 @@ describe("historical runtime", () => {
 
     // Nothing should be stored
     const blocks = await testDb.db.select().from(blocksTable);
+
     expect(blocks).toHaveLength(0);
   });
 
@@ -1477,6 +1481,7 @@ describe("historical runtime", () => {
     expect(result).toBeDefined();
 
     const storedEvents = await testDb.db.select().from(eventsTable);
+
     expect(storedEvents).toHaveLength(1);
     expect(storedEvents[0]).toMatchObject({
       eventType: "smart_contract_log",
@@ -1491,6 +1496,7 @@ describe("historical runtime", () => {
 describe("cursor parser helpers", () => {
   test("parses valid logs cursor", async () => {
     const result = await Effect.runPromise(parseLogsCursor("100:0:5:2"));
+
     expect(result).toStrictEqual({
       blockHeight: 100,
       microblockSequence: 0,
@@ -1511,6 +1517,7 @@ describe("cursor parser helpers", () => {
 
   test("parses valid transaction cursor", async () => {
     const result = await Effect.runPromise(parseTransactionCursor("100:0:5"));
+
     expect(result).toStrictEqual({
       blockHeight: 100,
       microblockSequence: 0,
@@ -1990,6 +1997,7 @@ describe("historical runtime with handlers", () => {
 
     // Verify checkpoint was updated
     const checkpoint = await testDb.db.select().from(checkpointsTable);
+
     expect(checkpoint).toHaveLength(1);
     expect(Number(checkpoint[0].blockHeight)).toBe(100);
     expect(Number(checkpoint[0].blockTime)).toBe(1000);
@@ -2188,7 +2196,9 @@ describe("historical runtime with handlers", () => {
     );
 
     expect(handledAfterFailure).toHaveLength(1000);
+
     const checkpointAfterFailure = await testDb.db.select().from(checkpointsTable);
+
     expect(Number(checkpointAfterFailure[0].blockHeight)).toBe(100);
 
     const succeedingHandler = vi.fn(handledEventBlock);
@@ -2202,7 +2212,9 @@ describe("historical runtime with handlers", () => {
     );
 
     expect(handledAfterResume).toHaveLength(1500);
+
     const checkpointAfterResume = await testDb.db.select().from(checkpointsTable);
+
     expect(Number(checkpointAfterResume[0].blockHeight)).toBe(200);
   });
 
@@ -2216,6 +2228,7 @@ describe("historical runtime with handlers", () => {
     expect(result.finalizedBlockHeight).toBe(100);
 
     const checkpoint = await testDb.db.select().from(checkpointsTable);
+
     expect(Number(checkpoint[0].blockHeight)).toBe(100);
     expect(Number(checkpoint[0].finalizedBlockHeight)).toBe(100);
     expect(Number(checkpoint[0].finalizedBlockTime)).toBe(1000);
@@ -2241,6 +2254,7 @@ describe("historical runtime with handlers", () => {
     expect(result.finalizedBlockHeight).toBe(200);
 
     const checkpoint = await testDb.db.select().from(checkpointsTable);
+
     expect(Number(checkpoint[0].blockHeight)).toBe(300);
     expect(Number(checkpoint[0].finalizedBlockHeight)).toBe(200);
     expect(Number(checkpoint[0].finalizedBlockTime)).toBe(2000);
@@ -2276,6 +2290,7 @@ describe("historical runtime with handlers", () => {
     const handler = vi.fn(noopHandler);
 
     await runtime.run([{ contractId, handler, endBlock: 300 }]);
+
     expect(handler).toHaveBeenCalledTimes(3);
 
     const second = await runtime.run([{ contractId, handler, endBlock: 300 }]);
@@ -2323,6 +2338,7 @@ describe("historical runtime with handlers", () => {
     expect(result.finalizedBlockHeight).toBe(0);
 
     const checkpoint = await testDb.db.select().from(checkpointsTable);
+
     expect(Number(checkpoint[0].blockHeight)).toBe(100);
     expect(Number(checkpoint[0].finalizedBlockHeight)).toBe(0);
   });
@@ -2440,8 +2456,10 @@ describe("historical runtime with handlers", () => {
 
     expect(result.finalizedBlockHeight).toBe(200);
     expect(result.contracts.token.eventsProcessed).toBe(4);
+
     // Four backfill pages plus the head page of the final catch-up.
     const requestedUrls = mockRequest.mock.calls.map(([url]) => decodeURIComponent(String(url)));
+
     expect(requestedUrls.filter((url) => url.includes("/logs?"))).toHaveLength(5);
     expect(
       requestedUrls
@@ -2450,6 +2468,7 @@ describe("historical runtime with handlers", () => {
     ).toHaveLength(4);
 
     const checkpoint = await testDb.db.select().from(checkpointsTable);
+
     expect(Number(checkpoint[0].blockHeight)).toBe(400);
     expect(Number(checkpoint[0].finalizedBlockHeight)).toBe(200);
   });
@@ -2545,12 +2564,15 @@ describe("historical runtime with handlers", () => {
     expect(result.finalizedBlockHeight).toBe(200);
 
     const events = await testDb.db.select().from(eventsTable);
+
     expect(events.map((row) => Number(row.blockHeight))).toStrictEqual([100]);
 
     const blocks = await testDb.db.select().from(blocksTable);
+
     expect(blocks.map((row) => Number(row.height))).toStrictEqual([100]);
 
     const checkpoint = await testDb.db.select().from(checkpointsTable);
+
     expect(Number(checkpoint[0].blockHeight)).toBe(200);
     expect(Number(checkpoint[0].blockTime)).toBe(2000);
     expect(Number(checkpoint[0].finalizedBlockHeight)).toBe(200);
@@ -2673,6 +2695,7 @@ describe("historical runtime with handlers", () => {
 
     // Batch [block 100] committed; the interrupted batch [block 200] rolled back.
     const checkpointAfterInterrupt = await testDb.db.select().from(checkpointsTable);
+
     expect(Number(checkpointAfterInterrupt[0].blockHeight)).toBe(100);
 
     const handledAfterInterrupt = (await testDb.db.select().from(blocksTable)).filter(
@@ -2692,6 +2715,7 @@ describe("historical runtime with handlers", () => {
     expect(handledAfterResume).toHaveLength(1001);
 
     const checkpointAfterResume = await testDb.db.select().from(checkpointsTable);
+
     expect(Number(checkpointAfterResume[0].blockHeight)).toBe(200);
   });
 
@@ -2901,6 +2925,7 @@ describe("historical runtime with handlers", () => {
     });
 
     const result = await runtime.run([{ contractId, handler: noopHandler }]);
+
     expect(result).toBeDefined();
     expect(mockRequest).toHaveBeenCalledTimes(3);
   });
@@ -3152,6 +3177,7 @@ describe("historical runtime with handlers", () => {
     });
 
     const result = await runtime.run();
+
     expect(Object.keys(result.contracts)).toStrictEqual(["token"]);
     expect(result.contracts.token.eventsProcessed).toBe(0);
 
@@ -3196,6 +3222,7 @@ describe("historical runtime with handlers", () => {
         handlers: {
           token: async (event, context) => {
             await insertHandledBlock(event, context.db);
+
             // Reads inside the handler see the batch's uncommitted writes.
             await expect(handledRows(context.db)).resolves.toHaveLength(
               event.block.height === 100 ? 1 : 2,
@@ -3210,7 +3237,9 @@ describe("historical runtime with handlers", () => {
 
       expect(result.eventsProcessed).toBe(2);
       await expect(handledRows(indexer.db)).resolves.toHaveLength(2);
+
       const [checkpoint] = await indexer.db.select().from(checkpointsTable);
+
       expect(Number(checkpoint.blockHeight)).toBe(200);
     });
 
@@ -3265,6 +3294,7 @@ describe("historical runtime with handlers", () => {
             const rows = await context.db.query.handledTable.findMany();
 
             expectTypeOf(rows).toEqualTypeOf<{ id: string; blockHeight: number }[]>();
+
             seenInBatch.push(rows.length);
           },
         },
@@ -4237,10 +4267,12 @@ describe("historical runtime with handlers", () => {
 
     // The newest page is enough: no first-event discovery.
     const requestedPaths = mockRequest.mock.calls.map(([url]) => decodeURIComponent(String(url)));
+
     expect(requestedPaths.filter((url) => url.includes("/principals/"))).toHaveLength(0);
     expect(requestedPaths.filter((url) => url.includes("/logs?"))).toHaveLength(1);
 
     const progress = await testDb.run(syncStore.getSyncProgress({ contractId, chainId: 1 }));
+
     expect(progress).toMatchObject({
       cursor: null,
       // Blocks 151-200 may still gain events, so the endBlock is not reached yet.
@@ -4347,10 +4379,12 @@ describe("historical runtime with handlers", () => {
 
     // The newest page is enough: no first-event discovery.
     const requestedPaths = mockRequest.mock.calls.map(([url]) => decodeURIComponent(String(url)));
+
     expect(requestedPaths.filter((url) => url.includes("/principals/"))).toHaveLength(0);
     expect(requestedPaths.filter((url) => url.includes("/logs?"))).toHaveLength(1);
 
     const progress = await testDb.run(syncStore.getSyncProgress({ contractId, chainId: 1 }));
+
     expect(progress).toMatchObject({
       cursor: null,
       isComplete: false,
@@ -4394,6 +4428,7 @@ describe("historical runtime with handlers", () => {
     expect(result.contracts.token).toMatchObject({ blockHeight: 100 });
 
     const requestedPaths = mockRequest.mock.calls.map(([url]) => decodeURIComponent(String(url)));
+
     expect(requestedPaths.filter((url) => !url.endsWith("/extended"))).toStrictEqual([
       `https://api.hiro.so/extended/v2/smart-contracts/${contractId}/logs?limit=100`,
     ]);
@@ -4496,6 +4531,7 @@ describe("historical runtime with handlers", () => {
 
     // Verify event was saved with block height 100 from existing transaction
     const savedEvents = await testDb.db.select().from(eventsTable);
+
     expect(savedEvents).toHaveLength(1);
     expect(Number(savedEvents[0].blockHeight)).toBe(100);
   });
@@ -4715,6 +4751,7 @@ describe("historical runtime with handlers", () => {
 
     // Sync progress should be marked complete for endBlock 100
     const progress = await testDb.run(syncStore.getSyncProgress({ contractId, chainId: 1 }));
+
     expect(progress).toMatchObject({
       cursor: null,
       isComplete: true,
@@ -4973,6 +5010,7 @@ describe("historical runtime with handlers", () => {
 
     // Sync progress should be marked complete for endBlock 100
     const progress = await testDb.run(syncStore.getSyncProgress({ contractId, chainId: 1 }));
+
     expect(progress).toMatchObject({
       cursor: null,
       isComplete: true,
@@ -5146,6 +5184,7 @@ describe("historical runtime with handlers", () => {
     expect(progress?.chainId).toBe(BigInt(customChainId));
 
     const checkpoint = await testDb.run(syncStore.getCheckpoint({ chainId: customChainId }));
+
     expect(checkpoint).not.toBeNull();
     expect(checkpoint?.chainId).toBe(BigInt(customChainId));
     expect(checkpoint?.blockHeight).toBe(50n);
@@ -5428,6 +5467,7 @@ describe("historical runtime with handlers", () => {
     expect(singleTxCalls.filter((call: any) => String(call[0]).includes("tx-2"))).toHaveLength(0);
 
     const storedTxs = await testDb.db.select().from(transactionsTable);
+
     expect(storedTxs).toHaveLength(2);
   });
 
@@ -5653,6 +5693,7 @@ describe("historical runtime with handlers", () => {
       path: "/extended/v3/transactions/batch",
       body: { error: "boom" },
     });
+
     expect(handler).not.toHaveBeenCalled();
   });
 

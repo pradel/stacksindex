@@ -37,6 +37,7 @@ const makeStacksClient = (overrides: Partial<StacksClientService> = {}): StacksC
 
 // SAFETY: Tests in the "indexing engine" suite never call database methods, so an empty
 // Object satisfies the service type they provide as `IndexerDatabase`.
+// oxlint-disable-next-line typescript/no-unsafe-class-instance-assignment -- See SAFETY.
 const mockDb = {} as IndexerDb;
 
 const CONTRACT_ID = "SP123.token";

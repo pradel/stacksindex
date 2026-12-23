@@ -186,7 +186,9 @@ describe("readOnly", () => {
     expect(result).toStrictEqual({ ok: 5000000n });
 
     expect(mockCallRead).toHaveBeenCalledOnce();
+
     const passedOptions = mockCallRead.mock.calls[0]?.[2];
+
     expect(passedOptions?.args).toHaveLength(1);
     expect(passedOptions?.args?.[0]).toBeTypeOf("string");
     expect(passedOptions?.args?.[0].startsWith("0x")).toBe(true);
@@ -219,6 +221,7 @@ describe("readOnly", () => {
     expect(result).toHaveProperty("ok");
 
     const passedOptions = mockCallRead.mock.calls[0]?.[2];
+
     expect(passedOptions?.args).toHaveLength(2);
   });
 
@@ -238,6 +241,7 @@ describe("readOnly", () => {
       exit,
       'Function "transfer" not found in ABI or is not a read_only function (/v2/contracts/call-read/SP3K8BC0PPEVCV7NZ6QSRWPQ2JE9E5B6N3PA0KBR9/test-token/transfer)',
     );
+
     expect(mockCallRead).not.toHaveBeenCalled();
   });
 

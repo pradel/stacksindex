@@ -227,6 +227,7 @@ describe("aPI DataSource", () => {
         path: "/extended/v3/smart-contracts/network-error",
         causeMessage: "Network error",
       });
+
       expect(mockHandler).toHaveBeenCalledTimes(4);
 
       vi.useRealTimers();
@@ -392,6 +393,7 @@ describe("aPI DataSource", () => {
         path: "/extended/v3/smart-contracts/0xabc123",
         body: { error: "Down" },
       });
+
       expect(mockHandler).toHaveBeenCalledTimes(4);
 
       vi.useRealTimers();
@@ -461,6 +463,7 @@ describe("aPI DataSource", () => {
         path: "/extended/v3/smart-contracts/0xabc123",
         causeMessage: "The operation was aborted",
       });
+
       expect(mockHandler).toHaveBeenCalledTimes(4);
 
       vi.useRealTimers();
@@ -573,6 +576,7 @@ describe("aPI DataSource", () => {
       });
 
       const result = await runRequest((client) => client.getBlock("0xabc123"));
+
       expect(result).toStrictEqual({ hash: "0xabc123", height: 123_456 });
     });
 
@@ -584,6 +588,7 @@ describe("aPI DataSource", () => {
       });
 
       const result = await runRequest((client) => client.getBlock(123_456));
+
       expect(result).toStrictEqual({ hash: "0xabc123", height: 123_456 });
     });
   });
@@ -745,6 +750,7 @@ describe("aPI DataSource", () => {
 
     test("returns empty results without a request when txIds is empty", async () => {
       const result = await runRequest((client) => client.getTransactionsBatch([]));
+
       expect(result).toStrictEqual({ results: [] });
       expect(mockHandler).not.toHaveBeenCalled();
     });
@@ -876,6 +882,7 @@ describe("aPI DataSource", () => {
       });
 
       const result = await runRequest((client) => client.getContract(contractId));
+
       expect(result).toStrictEqual(mockContract);
     });
   });
@@ -1022,6 +1029,7 @@ describe("aPI DataSource", () => {
       mockHandler.mockResolvedValue(jsonResponse(mockResponse));
 
       const result = await runRequest((client) => client.getStatus());
+
       expect(result).toStrictEqual(mockResponse);
       expect(toUrlString(mockHandler.mock.calls[0][0])).toBe("https://api.hiro.so/extended");
       expect(mockHandler.mock.calls[0][0]?.method).toBe("GET");

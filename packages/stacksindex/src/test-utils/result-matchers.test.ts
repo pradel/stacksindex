@@ -20,11 +20,13 @@ class TestCauseError extends Schema.TaggedError<TestCauseError>()("TestCauseErro
 describe("toBeTaggedError", () => {
   test("passes when Exit error deep-equals the expected error", () => {
     const result = Exit.fail(new TestErrorA({ message: "boom", code: 42 }));
+
     expect(result).toBeTaggedError(new TestErrorA({ message: "boom", code: 42 }));
   });
 
   test("passes when received is the error directly", () => {
     const err = new TestErrorA({ message: "boom", code: 42 });
+
     expect(err).toBeTaggedError(new TestErrorA({ message: "boom", code: 42 }));
   });
 
@@ -46,6 +48,7 @@ describe("toBeTaggedError", () => {
 
   test("ignores stack traces and compares cause by value", () => {
     const result = Exit.fail(new TestCauseError({ message: "wrapped", cause: new Error("root") }));
+
     expect(result).toBeTaggedError(
       new TestCauseError({ message: "wrapped", cause: new Error("root") }),
     );
@@ -53,11 +56,13 @@ describe("toBeTaggedError", () => {
 
   test("supports .not when errors differ", () => {
     const result = Exit.fail(new TestErrorA({ message: "boom", code: 42 }));
+
     expect(result).not.toBeTaggedError(new TestErrorA({ message: "boom", code: 7 }));
   });
 
   test("fails when Exit is Success", () => {
     const result = Exit.succeed(42);
+
     expect(() => {
       expect(result).toBeTaggedError(new TestErrorA({ message: "boom", code: 42 }));
     }).toThrow(/Expected Exit to be Failure/u);
@@ -71,6 +76,7 @@ describe("toBeTaggedError", () => {
 
   test("fails when expected argument has no _tag", () => {
     const result = Exit.fail(new TestErrorA({ message: "boom", code: 42 }));
+
     expect(() => {
       expect(result).toBeTaggedError({ message: "boom" });
     }).toThrow(/Expected matcher argument to have a _tag property/u);
@@ -78,6 +84,7 @@ describe("toBeTaggedError", () => {
 
   test("fails on _tag mismatch", () => {
     const result = Exit.fail(new TestErrorA({ message: "boom", code: 42 }));
+
     expect(() => {
       expect(result).toBeTaggedError(new TestErrorB({ message: "boom" }));
     }).toThrow(/Expected error _tag to match/u);
@@ -85,6 +92,7 @@ describe("toBeTaggedError", () => {
 
   test("fails on prop mismatch", () => {
     const result = Exit.fail(new TestErrorA({ message: "boom", code: 42 }));
+
     expect(() => {
       expect(result).toBeTaggedError(new TestErrorA({ message: "boom", code: 7 }));
     }).toThrow(/Expected error to match/u);
@@ -92,6 +100,7 @@ describe("toBeTaggedError", () => {
 
   test("fails on cause mismatch", () => {
     const result = Exit.fail(new TestCauseError({ message: "wrapped", cause: new Error("root") }));
+
     expect(() => {
       expect(result).toBeTaggedError(
         new TestCauseError({ message: "wrapped", cause: new Error("different") }),

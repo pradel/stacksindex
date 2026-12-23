@@ -51,6 +51,7 @@ describe.each<NonNullable<LiveOptions["transport"]>>(["polling", "websocket"])(
       expect(event.valueRepr).toContain("(value u20)");
 
       await indexer.close();
+
       await expect(live).resolves.toBeUndefined();
     });
   },

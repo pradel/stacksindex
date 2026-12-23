@@ -12,7 +12,7 @@
     "test": "vp run -r test",
     "test:devnet": "vp run -r test:devnet",
     "build": "vp run -r build",
-    "prepare": "vp config && effect-tsgo patch --typescript --oxlint",
+    "prepare": "vp config && effect-tsgo patch --typescript --oxlint --tsrs",
     "changeset": "changeset",
     "version": "changeset version && vp check --fix",
     "release": "vp run build && vp run readme:sync && changeset publish"
@@ -20,8 +20,8 @@
   "devDependencies": {
     "@changesets/changelog-github": "2.0.1",
     "@changesets/cli": "3.2.0",
-    "@effect/tsgo": "0.70.0",
-    "typescript": "7.0.2",
+    "@effect/tsgo": "0.79.0",
+    "typescript": "7.1.2",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },

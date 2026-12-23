@@ -1036,6 +1036,7 @@ describe("cursor utilities", () => {
     expect(cursor).toBe("123:0:4:2");
 
     const parsed = await Effect.runPromise(parseLogsCursor("123:0:4:2"));
+
     expect(parsed).toStrictEqual({
       blockHeight: 123,
       microblockSequence: 0,
@@ -1054,6 +1055,7 @@ describe("cursor utilities", () => {
     expect(cursor).toBe("123:0:4");
 
     const parsed = await Effect.runPromise(parseTransactionCursor("123:0:4"));
+
     expect(parsed).toStrictEqual({
       blockHeight: 123,
       microblockSequence: 0,

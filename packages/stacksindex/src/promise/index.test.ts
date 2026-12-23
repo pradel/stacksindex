@@ -68,6 +68,7 @@ describe("promise indexer", () => {
             readonly ok: boolean;
             readonly source: string;
           }>();
+
           received.push(event.data);
         },
       },

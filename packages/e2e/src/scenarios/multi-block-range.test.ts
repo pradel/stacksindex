@@ -61,6 +61,7 @@ describe("e2E: Multi-block bounded range scenario", () => {
 
     // Verify every event is within the requested range and spans more than one block.
     const heights = new Set(events.map((event) => event.blockHeight));
+
     expect(heights.size).toBeGreaterThan(1);
 
     for (const event of events) {
@@ -72,6 +73,7 @@ describe("e2E: Multi-block bounded range scenario", () => {
     // Verify per-block event counts.
     const block47784 = events.filter((event) => event.blockHeight === 47784);
     const block47786 = events.filter((event) => event.blockHeight === 47786);
+
     expect(block47784).toHaveLength(3);
     expect(block47786).toHaveLength(4);
 

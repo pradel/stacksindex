@@ -13,4 +13,3 @@ epoch = "4.0"
 path = "contracts/ledger.clar"
 clarity_version = 4
 epoch = "4.0"
-

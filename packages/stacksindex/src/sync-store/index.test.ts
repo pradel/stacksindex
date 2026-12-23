@@ -85,6 +85,7 @@ describe("syncStore", () => {
       );
 
       const result = await testDb.db.select().from(blocksTable);
+
       expect(result).toStrictEqual([
         {
           blockTime: 1775125322n,
@@ -106,6 +107,7 @@ describe("syncStore", () => {
       );
 
       const result = await testDb.db.select().from(blocksTable);
+
       expect(result).toStrictEqual([
         {
           blockTime: 1775125322n,
@@ -129,6 +131,7 @@ describe("syncStore", () => {
       );
 
       const result = await testDb.db.select().from(transactionsTable);
+
       expect(result).toStrictEqual([
         {
           blockHash: "0xaa832f80b70e93f9b35415cf88b00daf6c398997520ad1efc00d83afd1157c81",
@@ -154,6 +157,7 @@ describe("syncStore", () => {
       );
 
       const result = await testDb.db.select().from(transactionsTable);
+
       expect(result).toStrictEqual([
         {
           blockHash: "0xaa832f80b70e93f9b35415cf88b00daf6c398997520ad1efc00d83afd1157c81",
@@ -214,6 +218,7 @@ describe("syncStore", () => {
       );
 
       const result = await testDb.db.select().from(syncProgressTable);
+
       expect(result).toStrictEqual([
         {
           chainId: 1n,
@@ -243,6 +248,7 @@ describe("syncStore", () => {
       );
 
       const result = await testDb.db.select().from(syncProgressTable);
+
       expect(result).toStrictEqual([
         {
           chainId: 1n,
@@ -266,6 +272,7 @@ describe("syncStore", () => {
       );
 
       const result = await testDb.db.select().from(syncProgressTable);
+
       expect(result).toStrictEqual([
         {
           chainId: 1n,
@@ -360,6 +367,7 @@ describe("syncStore", () => {
       );
 
       const result = await testDb.db.select().from(eventsTable);
+
       expect(result).toHaveLength(1);
       expect(result[0]).toMatchObject({
         chainId: 1n,
@@ -395,6 +403,7 @@ describe("syncStore", () => {
       );
 
       const result = await testDb.db.select().from(eventsTable);
+
       expect(result).toHaveLength(1);
       expect(result[0]).toMatchObject({
         chainId: 2147483648n,
@@ -427,6 +436,7 @@ describe("syncStore", () => {
       );
 
       const result = await testDb.db.select().from(eventsTable);
+
       expect(result).toHaveLength(1);
     });
   });
@@ -580,6 +590,7 @@ describe("syncStore", () => {
   describe("getCheckpoint", () => {
     test("returns null when no checkpoint exists", async () => {
       const result = await testDb.run(syncStore.getCheckpoint({ chainId: 1 }));
+
       expect(result).toBeNull();
     });
 
@@ -593,6 +604,7 @@ describe("syncStore", () => {
       });
 
       const result = await testDb.run(syncStore.getCheckpoint({ chainId: 1 }));
+
       expect(result).toStrictEqual({
         chainId: 1n,
         blockHeight: 100n,
@@ -616,6 +628,7 @@ describe("syncStore", () => {
       );
 
       const result = await testDb.db.select().from(checkpointsTable);
+
       expect(result).toStrictEqual([
         {
           chainId: 1n,
@@ -647,6 +660,7 @@ describe("syncStore", () => {
       );
 
       const result = await testDb.db.select().from(checkpointsTable);
+
       expect(result).toStrictEqual([
         {
           chainId: 1n,
@@ -786,15 +800,19 @@ describe("syncStore", () => {
       expect(result).toStrictEqual({ fromBlockHeight: 300, toBlockHeight: 200 });
 
       const blocks = await testDb.db.select().from(blocksTable);
+
       expect(blocks.map((row) => Number(row.height))).toStrictEqual([100, 200]);
 
       const transactions = await testDb.db.select().from(transactionsTable);
+
       expect(transactions.map((row) => row.txId)).toStrictEqual(["tx-100"]);
 
       const events = await testDb.db.select().from(eventsTable);
+
       expect(events.map((row) => row.txId)).toStrictEqual(["tx-100"]);
 
       const checkpoint = await testDb.db.select().from(checkpointsTable);
+
       expect(checkpoint).toStrictEqual([
         {
           chainId: 1n,
@@ -806,6 +824,7 @@ describe("syncStore", () => {
       ]);
 
       const progress = await testDb.db.select().from(syncProgressTable);
+
       expect(
         progress.sort((left, right) => left.contractId.localeCompare(right.contractId)),
       ).toStrictEqual([
