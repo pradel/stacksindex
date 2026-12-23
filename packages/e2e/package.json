@@ -12,7 +12,7 @@
   "dependencies": {
     "@electric-sql/pglite": "0.5.17",
     "@stacks/codec": "2.3.0",
-    "drizzle-orm": "1.0.0-rc.5",
+    "drizzle-orm": "1.0.0-rc.6",
     "stacksindex": "workspace:*"
   },
   "devDependencies": {

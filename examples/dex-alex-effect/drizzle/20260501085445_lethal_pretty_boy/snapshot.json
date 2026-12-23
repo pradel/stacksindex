@@ -1,55 +1,99 @@
 {
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
   "id": "9c11dbf1-e3cd-4da8-aace-f4f28bdf3956",
   "prevIds": ["00000000-0000-0000-0000-000000000000"],
-  "version": "8",
-  "dialect": "postgres",
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "pool"],
+      "writes": [
+        "s|tbl|public.pool",
+        "n|tbl|public.pool",
+        "e|tbl|public.pool",
+        "n|rel|public.pool",
+        "n|type|public.pool",
+        "n|rel|public.pool_address_chainId_pk"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "swap"],
+      "writes": [
+        "s|tbl|public.swap",
+        "n|tbl|public.swap",
+        "e|tbl|public.swap",
+        "n|rel|public.swap",
+        "n|type|public.swap",
+        "n|rel|public.swap_tx_id_chainId_event_index_pk"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "token"],
+      "writes": [
+        "s|tbl|public.token",
+        "n|tbl|public.token",
+        "e|tbl|public.token",
+        "n|rel|public.token",
+        "n|type|public.token",
+        "n|rel|public.token_address_chainId_pk"
+      ],
+      "reads": ["n|sch|public"]
+    }
+  ],
   "ddl": [
     {
-      "isRlsEnabled": false,
-      "name": "pool",
       "schema": "public",
+      "name": "pool",
+      "isRlsEnabled": false,
       "entityType": "tables"
     },
     {
-      "type": "text",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
+      "schema": "public",
+      "name": "swap",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "token",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "table": "pool",
       "name": "address",
-      "schema": "public",
-      "table": "pool",
-      "entityType": "columns"
-    },
-    {
-      "type": "bigint",
+      "type": "text",
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pool",
       "name": "chainId",
-      "schema": "public",
-      "table": "pool",
-      "entityType": "columns"
-    },
-    {
-      "type": "text",
+      "type": "bigint",
       "typeSchema": null,
-      "notNull": false,
+      "notNull": true,
       "dimensions": 0,
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pool",
       "name": "token_x",
-      "schema": "public",
-      "table": "pool",
-      "entityType": "columns"
-    },
-    {
       "type": "text",
       "typeSchema": null,
       "notNull": false,
@@ -57,25 +101,25 @@
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pool",
       "name": "token_y",
-      "schema": "public",
-      "table": "pool",
-      "entityType": "columns"
-    },
-    {
-      "type": "bigint",
+      "type": "text",
       "typeSchema": null,
-      "notNull": true,
+      "notNull": false,
       "dimensions": 0,
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pool",
       "name": "balanceX",
-      "schema": "public",
-      "table": "pool",
-      "entityType": "columns"
-    },
-    {
       "type": "bigint",
       "typeSchema": null,
       "notNull": true,
@@ -83,12 +127,12 @@
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pool",
       "name": "balanceY",
-      "schema": "public",
-      "table": "pool",
-      "entityType": "columns"
-    },
-    {
       "type": "bigint",
       "typeSchema": null,
       "notNull": true,
@@ -96,12 +140,12 @@
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pool",
       "name": "totalSupply",
-      "schema": "public",
-      "table": "pool",
-      "entityType": "columns"
-    },
-    {
       "type": "bigint",
       "typeSchema": null,
       "notNull": true,
@@ -109,12 +153,12 @@
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pool",
       "name": "feeRateX",
-      "schema": "public",
-      "table": "pool",
-      "entityType": "columns"
-    },
-    {
       "type": "bigint",
       "typeSchema": null,
       "notNull": true,
@@ -122,12 +166,25 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "feeRateY",
-      "schema": "public",
-      "table": "pool",
       "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "pool",
+      "name": "feeRateY",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pool",
+      "name": "fee_to_address",
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -135,12 +192,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "fee_to_address",
-      "schema": "public",
-      "table": "pool",
       "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "pool",
+      "name": "oracle_enabled",
       "type": "boolean",
       "typeSchema": null,
       "notNull": true,
@@ -148,12 +205,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "oracle_enabled",
-      "schema": "public",
-      "table": "pool",
       "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "pool",
+      "name": "createdAt",
       "type": "bigint",
       "typeSchema": null,
       "notNull": true,
@@ -161,26 +218,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "createdAt",
-      "schema": "public",
-      "table": "pool",
       "entityType": "columns"
     },
     {
-      "columns": ["address", "chainId"],
-      "nameExplicit": false,
-      "name": "pool_address_chainId_pk",
       "schema": "public",
-      "table": "pool",
-      "entityType": "pks"
-    },
-    {
-      "isRlsEnabled": false,
-      "name": "swap",
-      "schema": "public",
-      "entityType": "tables"
-    },
-    {
+      "table": "swap",
+      "name": "tx_id",
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -188,12 +231,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "tx_id",
-      "schema": "public",
-      "table": "swap",
       "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "swap",
+      "name": "chainId",
       "type": "bigint",
       "typeSchema": null,
       "notNull": true,
@@ -201,12 +244,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "chainId",
-      "schema": "public",
-      "table": "swap",
       "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "swap",
+      "name": "event_index",
       "type": "integer",
       "typeSchema": null,
       "notNull": true,
@@ -214,25 +257,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "event_index",
-      "schema": "public",
-      "table": "swap",
       "entityType": "columns"
     },
     {
-      "type": "text",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
+      "schema": "public",
+      "table": "swap",
       "name": "pool_address",
-      "schema": "public",
-      "table": "swap",
-      "entityType": "columns"
-    },
-    {
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -240,25 +270,25 @@
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "swap",
       "name": "action",
-      "schema": "public",
-      "table": "swap",
-      "entityType": "columns"
-    },
-    {
-      "type": "bigint",
+      "type": "text",
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "swap",
       "name": "amountIn",
-      "schema": "public",
-      "table": "swap",
-      "entityType": "columns"
-    },
-    {
       "type": "bigint",
       "typeSchema": null,
       "notNull": true,
@@ -266,12 +296,12 @@
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "swap",
       "name": "amountOut",
-      "schema": "public",
-      "table": "swap",
-      "entityType": "columns"
-    },
-    {
       "type": "bigint",
       "typeSchema": null,
       "notNull": true,
@@ -279,12 +309,12 @@
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "swap",
       "name": "blockHeight",
-      "schema": "public",
-      "table": "swap",
-      "entityType": "columns"
-    },
-    {
       "type": "bigint",
       "typeSchema": null,
       "notNull": true,
@@ -292,85 +322,96 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "blockTime",
-      "schema": "public",
-      "table": "swap",
       "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "swap",
+      "name": "blockTime",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "token",
+      "name": "address",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "token",
+      "name": "chainId",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "token",
+      "name": "symbol",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "token",
+      "name": "decimals",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pool",
+      "name": "pool_address_chainId_pk",
+      "columns": ["address", "chainId"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "swap",
+      "name": "swap_tx_id_chainId_event_index_pk",
       "columns": ["tx_id", "chainId", "event_index"],
       "nameExplicit": false,
-      "name": "swap_tx_id_chainId_event_index_pk",
-      "schema": "public",
-      "table": "swap",
       "entityType": "pks"
     },
     {
-      "isRlsEnabled": false,
-      "name": "token",
-      "schema": "public",
-      "entityType": "tables"
-    },
-    {
-      "type": "text",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "address",
       "schema": "public",
       "table": "token",
-      "entityType": "columns"
-    },
-    {
-      "type": "bigint",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "chainId",
-      "schema": "public",
-      "table": "token",
-      "entityType": "columns"
-    },
-    {
-      "type": "text",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "symbol",
-      "schema": "public",
-      "table": "token",
-      "entityType": "columns"
-    },
-    {
-      "type": "integer",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "decimals",
-      "schema": "public",
-      "table": "token",
-      "entityType": "columns"
-    },
-    {
+      "name": "token_address_chainId_pk",
       "columns": ["address", "chainId"],
       "nameExplicit": false,
-      "name": "token_address_chainId_pk",
-      "schema": "public",
-      "table": "token",
       "entityType": "pks"
     }
-  ],
-  "renames": []
+  ]
 }
